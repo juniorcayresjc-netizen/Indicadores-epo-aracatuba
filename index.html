@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Executivo - EPO Certificada Manutenção Araçatuba</title>
+<style>
+  :root {
+    --primary: #d91e18;
+    --primary-dark: #a61410;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --ok-border: #86efac;
+    --bad-bg: #fee2e2;
+    --bad-text: #991b1b;
+    --bad-border: #fca5a5;
+    --neutral-bg: #f1f5f9;
+    --neutral-text: #475569;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 18px; }
+
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 12px rgba(217, 30, 24, 0.2);
+    margin-bottom: 18px;
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .logo-badge {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 900;
+    font-size: 18px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+  }
+  .header h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+  .header p { font-size: 13px; opacity: 0.9; margin-top: 3px; }
+
+  .toolbar {
+    background: var(--card-bg);
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  button:hover { background: #f8fafc; border-color: #cbd5e1; }
+  button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  button.primary:hover { background: var(--primary-dark); }
+  button.active-edit { background: #fef08a; border-color: #eab308; color: #854d0e; }
+  button.success { background: #16a34a; color: #fff; border-color: #16a34a; }
+  button.success:hover { background: #15803d; }
+
+  .edit-banner {
+    display: none;
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    color: #854d0e;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .edit-banner.show { display: flex; }
+
+  .section-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    border-top: 4px solid #94a3b8;
+  }
+  .kpi-card.ok { border-top-color: #16a34a; }
+  .kpi-card.bad { border-top-color: #dc2626; }
+  .kpi-unpin {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+  .kpi-unpin:hover { background: #fee2e2; color: #dc2626; }
+  .kpi-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; padding-right: 18px; }
+  .kpi-val { font-size: 26px; font-weight: 800; margin: 8px 0 6px; color: var(--text); }
+  .kpi-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .kpi-meta { color: var(--muted); cursor: pointer; text-decoration: underline dotted; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+  .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad-text); }
+  .badge.neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+
+  .matrix-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .matrix-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .matrix-header h2 { font-size: 16px; font-weight: 700; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input[type="text"], select, textarea {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13px;
+    outline: none;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-height: 70vh;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+  th, td { padding: 7px 10px; border: 1px solid var(--border); text-align: center; }
+  th {
+    background: #1e293b;
+    color: #fff;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  th.sticky-col, td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    text-align: left;
+    min-width: 230px;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  th.sticky-col { z-index: 4; background: #0f172a; }
+  td.sticky-col { background: #fff; font-weight: 600; }
+  tr.cat-row td {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+  td.cell-ok { background: var(--ok-bg); color: var(--ok-text); font-weight: 700; }
+  td.cell-bad { background: var(--bad-bg); color: var(--bad-text); font-weight: 700; }
+  td.cell-neutral { background: #f8fafc; color: #334155; font-weight: 600; }
+  td.cell-empty { background: #fff; color: #94a3b8; }
+  td.meta-col {
+    background: #0f766e;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    position: sticky;
+    right: 0;
+    z-index: 2;
+  }
+  th.meta-col {
+    background: #115e59;
+    position: sticky;
+    right: 0;
+    z-index: 4;
+  }
+  .star-btn {
+    background: none;
+    border: none;
+    padding: 0 6px 0 0;
+    font-size: 15px;
+    cursor: pointer;
+    color: #cbd5e1;
+  }
+  .star-btn.pinned { color: #eab308; }
+  body.edit-mode td.editable { cursor: cell; outline: 1px dashed #94a3b8; }
+  body.edit-mode td.editable:hover { filter: brightness(0.95); }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+  }
+  .modal-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-head h3 { font-size: 16px; }
+  .modal-body { padding: 18px 20px; overflow-y: auto; font-size: 13px; }
+  .modal-foot {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-weight: 600; margin-bottom: 5px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; }
+  .meta-edit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .meta-edit-table th, .meta-edit-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; position: static; }
+  .meta-edit-table th { background: #f1f5f9; color: var(--text); }
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo-badge">Claro-</div>
+    <div>
+      <h1 id="dashTitle">EPO CERTIFICADA MANUTENÇÃO — ARAÇATUBA</h1>
+      <p>Painel Executivo de Indicadores (Link HTML + Edição Manual Infinita + Gestão de Metas)</p>
+    </div>
+  </div>
+  <div style="text-align:right; font-size:13px;">
+    <div>Período ativo: <strong id="periodRange">jun/25 até nov/26</strong></div>
+    <div style="opacity:0.85; font-size:12px;" id="lastSavedInfo">Dados prontos</div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="btn-group">
+    <button class="primary" onclick="openModal('modalNewPeriod')">➕ Nova Data / Mês</button>
+    <button id="btnToggleEdit" onclick="toggleEditMode()">✏️ Edição Manual</button>
+    <button onclick="openMetaModal()">🎯 Editar Metas</button>
+    <button onclick="openModal('modalNewInd')">📊 Novo Indicador</button>
+    <button onclick="openCardsModal()">⭐ Cards do Topo</button>
+  </div>
+  <div class="btn-group">
+    <button onclick="openModal('modalHtmlImport')">📋 Colar HTML</button>
+    <button onclick="exportCSV()">📥 CSV</button>
+    <button class="success" onclick="exportStandaloneHTML()">💾 Gerar index.html Atualizado</button>
+  </div>
+</div>
+
+<div class="edit-banner" id="editBanner">
+  <span><strong>Modo de Edição Manual Ativo:</strong> Clique em qualquer célula de valor ou na coluna <strong>META</strong> para alterar. Salvo automaticamente!</span>
+  <button onclick="resetData()">Restaurar Dados Originais</button>
+</div>
+
+<div class="section-bar">
+  <span>📌 Indicadores em Destaque (<strong id="pinnedCount">5</strong> selecionados) — clique na ⭐ da tabela ou no botão ao lado para personalizar</span>
+  <button onclick="openCardsModal()">⚙️ Personalizar Cards</button>
+</div>
+
+<div class="kpi-grid" id="kpiGrid"></div>
+
+<div class="matrix-box">
+  <div class="matrix-header">
+    <h2>Matriz Histórico de Indicadores (<span id="periodCount">18</span> períodos) — Clique em qualquer meta para editar</h2>
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Buscar indicador..." oninput="renderTable()">
+      <select id="statusFilter" onchange="renderTable()">
+        <option value="all">Todos os Status (Última Data)</option>
+        <option value="ok">✔ Dentro da Meta</option>
+        <option value="bad">✖ Fora da Meta</option>
+        <option value="pinned">⭐ Apenas Fixados no Topo</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table id="indTable"></table>
+  </div>
+</div>
+
+<!-- Modal Cards -->
+<div class="modal-backdrop" id="modalCards">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>⭐ Escolher Indicadores em Destaque (Cards do Topo)</h3>
+      <button onclick="closeModal('modalCards')">✖</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:10px; color:var(--muted);">Marque quais indicadores você deseja visualizar nos cartões principais acima da tabela. A seleção fica salva automaticamente.</p>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <button onclick="setDefaultPinned()">Padrão (5)</button>
+        <button onclick="clearAllPinned()">Desmarcar Todos</button>
+      </div>
+      <div id="cardsChecklist"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="primary" onclick="closeModal('modalCards')">Concluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Metas -->
+<div class="modal-backdrop" id="modalMetas">
+  <div class="modal" style="max-width:780px;">
+    <div class="modal-head">
+      <h3>🎯 Editar Metas e Regras de Avaliação</h3>
+      <button onclick="closeModal('modalMetas')">✖</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:10px; color:var(--muted);">Altere o valor numérico da meta, o texto exibido ou a regra (Maior/Menor que a meta). Todas as cores verde/vermelho da tabela e dos cards serão recalculadas na hora.</p>
+      <table class="meta-edit-table">
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th style="width:110px;">Valor Meta</th>
+            <th style="width:150px;">Regra</th>
+            <th style="width:120px;">Rótulo Exibido</th>
+          </tr>
+        </thead>
+        <tbody id="metaEditBody"></tbody>
+      </table>
+      <p style="margin-top:8px; font-size:12px; color:var(--muted);">Dica: Deixe o "Valor Meta" vazio para indicadores sem meta (ex: "-").</p>
+    </div>
+    <div class="modal-foot">
+      <button onclick="closeModal('modalMetas')">Cancelar</button>
+      <button class="primary" onclick="saveMetas()">💾 Salvar Metas</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nova Data -->
+<div class="modal-backdrop" id="modalNewPeriod">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-head">
+      <h3>➕ Adicionar Nova Data / Período</h3>
+      <button onclick="closeModal('modalNewPeriod')">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Rótulo da Nova Data / Período:</label>
+        <input type="text" id="newPeriodLabel" placeholder="Ex: dez/26, jan/27, 05/01/27">
+      </div>
+      <div class="form-group">
+        <label>Preenchimento inicial das células:</label>
+        <select id="newPeriodMode">
+          <option value="blank">Em branco (-) para eu preencher manualmente</option>
+          <option value="copy">Copiar valores do último período como base</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button onclick="closeModal('modalNewPeriod')">Cancelar</button>
+      <button class="primary" onclick="addPeriod()">Adicionar Coluna</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Novo Indicador -->
+<div class="modal-backdrop" id="modalNewInd">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-head">
+      <h3>📊 Cadastrar Novo Indicador</h3>
+      <button onclick="closeModal('modalNewInd')">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Categoria:</label>
+        <input type="text" id="newIndCat" value="INDICADORES TÉCNICOS DE QUALIDADE">
+      </div>
+      <div class="form-group">
+        <label>Nome do Indicador:</label>
+        <input type="text" id="newIndName" placeholder="Ex: REVISITA FIBRA">
+      </div>
+      <div class="form-group">
+        <label>Formato do Valor:</label>
+        <select id="newIndFmt">
+          <option value="pct">Percentual (%)</option>
+          <option value="dec">Decimal (ex: 85,5)</option>
+          <option value="int">Número Inteiro (ex: 3)</option>
+          <option value="time">Horas (ex: 60:00:00)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Valor Numérico da Meta (deixe vazio se não houver):</label>
+        <input type="text" id="newIndMetaVal" placeholder="Ex: 90">
+      </div>
+      <div class="form-group">
+        <label>Regra da Meta:</label>
+        <select id="newIndMetaOp">
+          <option value=">=">Maior ou igual à meta é BOM (ex: >= 90%)</option>
+          <option value="<=">Menor ou igual à meta é BOM (ex: <= 4%)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" id="newIndPinned" style="width:auto; margin-right:6px;"> Exibir nos Cards do Topo</label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button onclick="closeModal('modalNewInd')">Cancelar</button>
+      <button class="primary" onclick="addIndicator()">Criar Indicador</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Colar HTML -->
+<div class="modal-backdrop" id="modalHtmlImport">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📋 Atualizar via Código HTML da Rede Corporativa</h3>
+      <button onclick="closeModal('modalHtmlImport')">✖</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:8px; color:var(--muted);">Cole abaixo o código HTML da tabela da intranet (<code>&lt;table&gt;...&lt;/table&gt;</code>) para atualizar os indicadores automaticamente:</p>
+      <textarea id="htmlPasteArea" rows="10" placeholder="Cole o código HTML aqui..."></textarea>
+    </div>
+    <div class="modal-foot">
+      <button onclick="closeModal('modalHtmlImport')">Cancelar</button>
+      <button class="primary" onclick="processPastedHTML()">Processar HTML</button>
+    </div>
+  </div>
+</div>
+
+<script id="embeddedData" type="application/json">{"title": "EPO CERTIFICADA MANUTENÇÃO — ARAÇATUBA", "periods": ["jun/25", "jul/25", "ago/25", "set/25", "out/25", "nov/25", "dez/25", "jan/26", "fev/26", "mar/26", "abr/26", "mai/26", "jun/26", "jul/26", "ago/26", "set/26", "out/26", "nov/26"], "indicators": [{"id": "ind_01", "category": "% AVALIAÇÃO DE QUALIDADE", "name": "TÉCNICO CERTIFICADO", "format": "pct", "metaVal": 75.0, "metaOp": ">=", "metaLabel": "75%", "pinned": true, "values": [100.0, 80.0, 100.0, 80.0, 80.0, 75.0, 75.0, 50.0, 50.0, 75.0, 100.0, 80.0, 100.0, 100.0, 80.0, 50.0, 100.0, 100.0]}, {"id": "ind_02", "category": "% AVALIAÇÃO DE QUALIDADE", "name": "Ad. NR35", "format": "pct", "metaVal": 95.0, "metaOp": ">=", "metaLabel": "95%", "pinned": false, "values": [97.1, 99.0, 98.9, 99.3, 98.8, 97.1, 96.1, 95.6, 92.5, 96.9, 97.5, 94.4, 100.0, 100.0, 95.3, 93.3, 100.0, 91.8]}, {"id": "ind_03", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "TNPS (Jornada Claro)", "format": "dec", "metaVal": 45.0, "metaOp": ">=", "metaLabel": "45", "pinned": true, "values": [85.0, 75.0, 83.6, 75.7, 85.4, 75.0, 75.0, 60.0, 51.7, 55.8, 68.6, 70.8, 67.3, 64.2, 37.5, 58.7, 70.3, 60.0]}, {"id": "ind_04", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "TNPS VISITA NÃO REALIZADA", "format": "pct", "metaVal": 0.7, "metaOp": "<=", "metaLabel": "<0,7%", "pinned": false, "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.4, 7.4, 2.5, 2.9, 0.0, 0.0, 0.0, 0.0, 0.0, 2.9, 3.0]}, {"id": "ind_05", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "TNPS VISITA NÃO RESOLVIDA", "format": "pct", "metaVal": 4.0, "metaOp": "<=", "metaLabel": "<4%", "pinned": false, "values": [10.0, 12.5, 6.5, 5.6, 4.9, 0.0, 11.1, 11.5, 14.8, 12.8, 9.1, 9.5, 6.0, 18.8, 14.7, 14.6, 3.1, 15.6]}, {"id": "ind_06", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "% avaliação TNPS x VT", "format": "pct", "metaVal": 15.0, "metaOp": ">=", "metaLabel": "15%", "pinned": false, "values": [3.7, 2.3, 7.6, 5.51, 5.1, 2.3, 4.41, 3.71, 4.45, 5.56, 3.1, 6.6, 7.1, 6.7, 5.7, 6.8, 5.0, 5.3]}, {"id": "ind_07", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "LOG VT", "format": "pct", "metaVal": 1.3, "metaOp": "<=", "metaLabel": "1,3%", "pinned": false, "values": [1.9, 2.16, 1.42, 0.99, 1.79, 1.03, 1.7, 1.68, 1.12, 1.13, 1.48, 0.63, 0.32, 0.77, 1.72, 0.58, 0.88, 0.69]}, {"id": "ind_08", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "REVISITA U.N", "format": "pct", "metaVal": 7.0, "metaOp": "<=", "metaLabel": "7%", "pinned": false, "values": [5.3, 5.6, 4.5, 4.6, 5.0, 5.1, 5.7, 7.7, 7.4, 5.4, 4.5, 3.3, 3.5, 3.9, 6.4, 5.9, 4.6, 5.6]}, {"id": "ind_09", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "AT5 - Cidade", "format": "pct", "metaVal": 80.0, "metaOp": ">=", "metaLabel": "80%", "pinned": false, "values": [80.59, 81.35, 84.37, 82.91, 79.91, 81.49, 83.66, 80.37, 82.5, 83.61, 82.02, 85.46, 86.19, 83.35, 81.3, 82.35, 82.05, 85.3]}, {"id": "ind_10", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "CONSULTIVO", "format": "int", "metaVal": 24, "metaOp": ">=", "metaLabel": "24", "pinned": false, "values": [17, 7, 13, 7, 9, 12, 10, 20, 24, 21, 17, 11, 9, 13, 14, 9, 16, 8]}, {"id": "ind_11", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "CHECKLIST CONSULTIVO", "format": "pct", "metaVal": 90.0, "metaOp": ">=", "metaLabel": "90%", "pinned": false, "values": [93.04, 72.37, 87.5, 94.41, 93.6, 93.69, 91.63, 93.16, 35.9, 60.42, 93.64, 91.89, 92.64, 73.54, 91.33, 70.39, 66.24, 75.66]}, {"id": "ind_12", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "RECOMENDAÇÕES MESH", "format": "pct", "metaVal": 90.0, "metaOp": ">=", "metaLabel": "90%", "pinned": false, "values": [96.83, 85.37, 1.5, 90.36, 81.82, 96.15, 80.77, 58.14, 46.48, 48.98, 83.13, 90.54, 78.5, 71.43, 75.27, 66.67, 59.14, 72.41]}, {"id": "ind_13", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "FLAG 24 HRS", "format": "pct", "metaVal": 88.0, "metaOp": ">=", "metaLabel": "88 / 92%", "pinned": false, "values": [84.92, 84.53, 83.81, 77.86, 82.31, 85.41, 67.85, 63.41, 66.56, 73.22, 82.61, 86.61, 77.4, 83.87, 80.71, 78.84, 85.95, 81.54]}, {"id": "ind_14", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "C. A. FALHA (VAL. E Ñ VAL.)", "format": "pct", "metaVal": 10.0, "metaOp": "<=", "metaLabel": "-", "pinned": false, "values": [27.4, 22.14, 22.11, 11.0, 11.42, 22.27, 30.06, 30.8, 29.35, 23.62, 16.31, 21.05, 16.66, 19.68, 28.59, 24.18, 23.79, 26.61]}, {"id": "ind_15", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "C. A. SEM FALHA (VAL. E Ñ VAL.)", "format": "pct", "metaVal": 80.0, "metaOp": ">=", "metaLabel": "80%", "pinned": false, "values": [null, null, null, null, null, null, null, null, null, null, 82.28, 78.94, 81.18, 80.32, 71.4, 75.82, 76.21, 73.23]}, {"id": "ind_16", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "CERTIDÃO DE ATENDIMENTO", "format": "pct", "metaVal": 90.0, "metaOp": ">=", "metaLabel": "90%", "pinned": true, "values": [87.2, 94.9, 93.4, 92.7, 93.2, 92.5, 81.4, 82.5, 81.8, 91.8, 94.7, 93.2, 96.4, 93.6, 94.0, 91.8, 93.7, 91.5]}, {"id": "ind_17", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "BAIXA TOA", "format": "pct", "metaVal": 95.0, "metaOp": ">=", "metaLabel": "95%", "pinned": true, "values": [98.3, 96.7, 96.9, 98.2, 95.7, 96.0, 98.9, 97.4, 97.9, 98.8, 98.8, 98.9, 99.4, 99.1, 95.5, 98.6, 97.5, 97.9]}, {"id": "ind_18", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "HORAS DE MONITORIA", "format": "time", "metaVal": 60.0, "metaOp": ">=", "metaLabel": "60:00Hrs", "pinned": false, "values": ["8:04:00", "1:18:00", "33:56:00", "13:51:00", "7:05:00", "0:00:00", "0:00:00", "0:00:00", "0:00:00", "0:00:00", "0:00:00", "0:00:00", "0:00:00", "0:00:00", "0:00:00", "8:36:00", "8:53:00", "0:00:00"]}, {"id": "ind_19", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "MANIFESTOS", "format": "int", "metaVal": 0, "metaOp": "<=", "metaLabel": "-", "pinned": false, "values": [4, 8, 5, 10, 7, 6, 10, 12, 12, 5, 7, 6, 7, 9, 5, 8, 6, 5]}, {"id": "ind_20", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "QUEBRA QUALIFICADA", "format": "pct", "metaVal": 5.0, "metaOp": "<=", "metaLabel": "-", "pinned": false, "values": [3.0, 3.1, 2.7, 4.4, 2.2, 3.1, 1.8, 2.9, 0.3, 3.4, 2.9, 4.1, 2.5, 2.2, 1.5, 2.1, 0.9, 2.0]}, {"id": "ind_21", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "NÃO COMPARECIMENTO", "format": "pct", "metaVal": 0.7, "metaOp": "<=", "metaLabel": "0,70%", "pinned": false, "values": [null, null, null, null, null, null, null, null, null, null, null, null, 0.09, 0.26, 0.38, 0.11, 0.09, 0.31]}, {"id": "ind_22", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "REVISITA 30 DIAS", "format": "pct", "metaVal": 12.0, "metaOp": "<=", "metaLabel": "12%", "pinned": false, "values": [null, null, null, null, null, null, null, null, null, null, null, null, 7.42, 5.26, 12.32, 7.83, 8.72, 6.06]}, {"id": "ind_23", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "VT PME - Inicio em 4h", "format": "pct", "metaVal": 80.0, "metaOp": ">=", "metaLabel": "80%", "pinned": false, "values": [null, null, null, null, null, null, null, null, null, null, null, null, 76.58, 74.04, 64.15, 73.87, 81.72, 68.75]}, {"id": "ind_24", "category": "INDICADORES TÉCNICOS DE QUALIDADE", "name": "DIMENSIONAMENTO DE EQUIPES", "format": "int", "metaVal": 4, "metaOp": ">=", "metaLabel": "4", "pinned": false, "values": [4, 4, 4, 4, 5, 5, 5, 5, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5]}, {"id": "ind_25", "category": "% AVALIAÇÃO COP", "name": "TEC1 MANUTENÇÃO", "format": "pct", "metaVal": 95.0, "metaOp": ">=", "metaLabel": "95%", "pinned": true, "values": [98.8, 98.5, 98.5, 97.6, 98.6, 99.0, 99.3, 99.5, 98.2, 99.6, 99.7, 99.4, 99.6, 99.8, 99.3, 98.4, 99.1, 99.1]}]}</script>
+
+<script>
+const STORAGE_KEY = "epo_aracatuba_dashboard_v1";
+const DEFAULT_DATA = JSON.parse(document.getElementById("embeddedData").textContent);
+
+let state = loadState();
+let editMode = false;
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      return JSON.parse(saved);
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const now = new Date();
+  document.getElementById("lastSavedInfo").textContent = "Salvo localmente às " + now.toLocaleTimeString("pt-BR");
+}
+
+function resetData() {
+  if (!confirm("Deseja restaurar todos os dados originais do print de Araçatuba?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  renderAll();
+}
+
+function parseTimeToHours(val) {
+  if (typeof val === "number") return val;
+  if (!val || typeof val !== "string") return null;
+  const parts = val.split(":").map(Number);
+  if (parts.length >= 2 && !isNaN(parts[0])) {
+    return parts[0] + (parts[1] || 0) / 60 + (parts[2] || 0) / 3600;
+  }
+  const num = parseFloat(val.replace(",", "."));
+  return isNaN(num) ? null : num;
+}
+
+function formatValue(val, fmt) {
+  if (val === null || val === undefined || val === "") return "-";
+  if (fmt === "time") return String(val);
+  const num = Number(val);
+  if (isNaN(num)) return String(val);
+  if (fmt === "pct") {
+    const decimals = (Math.round(num * 100) % 10 === 0) ? 1 : 2;
+    return num.toFixed(decimals).replace(".", ",") + "%";
+  }
+  if (fmt === "dec") {
+    return Number.isInteger(num) ? String(num) : num.toFixed(1).replace(".", ",");
+  }
+  return Math.round(num).toString();
+}
+
+function evaluateStatus(ind, val) {
+  if (val === null || val === undefined || val === "" || val === "-") return "empty";
+  if (ind.metaVal === null || ind.metaVal === undefined || ind.metaLabel === "-") return "neutral";
+  const num = ind.format === "time" ? parseTimeToHours(val) : Number(val);
+  if (num === null || isNaN(num)) return "neutral";
+  if (ind.metaOp === ">=") return num >= ind.metaVal ? "ok" : "bad";
+  if (ind.metaOp === "<=") return num <= ind.metaVal ? "ok" : "bad";
+  return "neutral";
+}
+
+function getLatestValue(ind) {
+  for (let i = ind.values.length - 1; i >= 0; i--) {
+    const v = ind.values[i];
+    if (v !== null && v !== undefined && v !== "") {
+      return { val: v, period: state.periods[i] };
+    }
+  }
+  return { val: null, period: state.periods[state.periods.length - 1] || "-" };
+}
+
+function renderKPIs() {
+  const grid = document.getElementById("kpiGrid");
+  const pinned = state.indicators.filter(i => i.pinned);
+  document.getElementById("pinnedCount").textContent = pinned.length;
+  grid.innerHTML = "";
+
+  pinned.forEach(ind => {
+    const latest = getLatestValue(ind);
+    const st = evaluateStatus(ind, latest.val);
+    const card = document.createElement("div");
+    card.className = "kpi-card " + (st === "ok" || st === "bad" ? st : "");
+    const badgeText = st === "ok" ? "META OK" : (st === "bad" ? "ATENÇÃO" : "SEM META");
+    const badgeClass = st === "ok" || st === "bad" ? st : "neutral";
+    card.innerHTML = `
+      <button class="kpi-unpin" title="Remover dos cards" onclick="togglePin('${ind.id}')">✖</button>
+      <div class="kpi-title">${ind.name}</div>
+      <div class="kpi-val">${formatValue(latest.val, ind.format)}</div>
+      <div class="kpi-footer">
+        <span class="kpi-meta" onclick="openMetaModal('${ind.id}')">Meta: ${ind.metaLabel || "-"} ✎</span>
+        <span class="badge ${badgeClass}">${badgeText} (${latest.period})</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderTable() {
+  const table = document.getElementById("indTable");
+  const search = document.getElementById("searchInput").value.trim().toLowerCase();
+  const statusFilter = document.getElementById("statusFilter").value;
+
+  document.getElementById("periodCount").textContent = state.periods.length;
+  if (state.periods.length > 0) {
+    document.getElementById("periodRange").textContent = `${state.periods[0]} até ${state.periods[state.periods.length - 1]}`;
+  }
+
+  let html = "<thead><tr><th class='sticky-col'>INDICADOR</th>";
+  state.periods.forEach(p => {
+    html += `<th>${p}</th>`;
+  });
+  html += "<th class='meta-col'>META ✎</th></tr></thead><tbody>";
+
+  let lastCat = null;
+  state.indicators.forEach((ind, idx) => {
+    if (search && !ind.name.toLowerCase().includes(search)) return;
+    const latest = getLatestValue(ind);
+    const latestSt = evaluateStatus(ind, latest.val);
+    if (statusFilter === "ok" && latestSt !== "ok") return;
+    if (statusFilter === "bad" && latestSt !== "bad") return;
+    if (statusFilter === "pinned" && !ind.pinned) return;
+
+    if (ind.category && ind.category !== lastCat) {
+      lastCat = ind.category;
+      html += `<tr class="cat-row"><td colspan="${state.periods.length + 2}">${ind.category}</td></tr>`;
+    }
+
+    html += `<tr><td class="sticky-col" title="${ind.name}">
+      <button class="star-btn ${ind.pinned ? 'pinned' : ''}" onclick="togglePin('${ind.id}')" title="Fixar/Desafixar nos cards">★</button>${ind.name}
+    </td>`;
+
+    state.periods.forEach((p, pIdx) => {
+      const val = ind.values[pIdx];
+      const st = evaluateStatus(ind, val);
+      const cls = st === "ok" ? "cell-ok" : (st === "bad" ? "cell-bad" : (st === "neutral" ? "cell-neutral" : "cell-empty"));
+      html += `<td class="${cls} editable" onclick="editCell(${idx}, ${pIdx}, this)">${formatValue(val, ind.format)}</td>`;
+    });
+
+    html += `<td class="meta-col" onclick="openMetaModal('${ind.id}')">${ind.metaLabel || "-"}</td></tr>`;
+  });
+
+  html += "</tbody>";
+  table.innerHTML = html;
+}
+
+function toggleEditMode() {
+  editMode = !editMode;
+  document.body.classList.toggle("edit-mode", editMode);
+  const btn = document.getElementById("btnToggleEdit");
+  btn.classList.toggle("active-edit", editMode);
+  btn.textContent = editMode ? "✅ Concluir Edição" : "✏️ Edição Manual";
+  document.getElementById("editBanner").classList.toggle("show", editMode);
+}
+
+function editCell(indIdx, pIdx, td) {
+  if (!editMode) return;
+  if (td.querySelector("input")) return;
+  const ind = state.indicators[indIdx];
+  const curVal = ind.values[pIdx];
+  const rawStr = (curVal === null || curVal === undefined) ? "" : String(curVal).replace(".", ",");
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = rawStr;
+  input.style.width = "64px";
+  input.style.textAlign = "center";
+  input.style.padding = "2px 4px";
+
+  td.innerHTML = "";
+  td.appendChild(input);
+  input.focus();
+  input.select();
+
+  const commit = () => {
+    const txt = input.value.trim();
+    if (txt === "" || txt === "-") {
+      ind.values[pIdx] = null;
+    } else if (ind.format === "time") {
+      ind.values[pIdx] = txt;
+    } else {
+      const parsed = parseFloat(txt.replace("%", "").replace(",", "."));
+      ind.values[pIdx] = isNaN(parsed) ? null : parsed;
+    }
+    saveState();
+    renderAll();
+  };
+
+  input.addEventListener("blur", commit);
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") commit();
+    if (e.key === "Escape") renderAll();
+  });
+}
+
+function togglePin(id) {
+  const ind = state.indicators.find(i => i.id === id);
+  if (ind) {
+    ind.pinned = !ind.pinned;
+    saveState();
+    renderAll();
+  }
+}
+
+function openCardsModal() {
+  const box = document.getElementById("cardsChecklist");
+  box.innerHTML = "";
+  state.indicators.forEach(ind => {
+    const div = document.createElement("div");
+    div.className = "checklist-item";
+    div.innerHTML = `
+      <input type="checkbox" id="chk_${ind.id}" ${ind.pinned ? "checked" : ""} onchange="togglePin('${ind.id}')">
+      <label for="chk_${ind.id}" style="cursor:pointer; flex:1;">${ind.name} <span style="color:var(--muted); font-size:11px;">(${ind.metaLabel || "-"})</span></label>
+    `;
+    box.appendChild(div);
+  });
+  openModal("modalCards");
+}
+
+function setDefaultPinned() {
+  const defaults = ["ind_01", "ind_03", "ind_16", "ind_17", "ind_25"];
+  state.indicators.forEach(i => i.pinned = defaults.includes(i.id));
+  saveState();
+  renderAll();
+  openCardsModal();
+}
+
+function clearAllPinned() {
+  state.indicators.forEach(i => i.pinned = false);
+  saveState();
+  renderAll();
+  openCardsModal();
+}
+
+function openMetaModal(highlightId) {
+  const tbody = document.getElementById("metaEditBody");
+  tbody.innerHTML = "";
+  state.indicators.forEach((ind, idx) => {
+    const tr = document.createElement("tr");
+    if (highlightId && ind.id === highlightId) tr.style.background = "#fef9c3";
+    const mVal = (ind.metaVal === null || ind.metaVal === undefined) ? "" : String(ind.metaVal).replace(".", ",");
+    tr.innerHTML = `
+      <td><strong>${ind.name}</strong></td>
+      <td><input type="text" id="mval_${idx}" value="${mVal}" placeholder="Vazio = sem meta"></td>
+      <td>
+        <select id="mop_${idx}">
+          <option value=">=" ${ind.metaOp === ">=" ? "selected" : ""}>Maior ou igual (&gt;=)</option>
+          <option value="<=" ${ind.metaOp === "<=" ? "selected" : ""}>Menor ou igual (&lt;=)</option>
+        </select>
+      </td>
+      <td><input type="text" id="mlbl_${idx}" value="${ind.metaLabel || ""}" placeholder="Ex: 90%"></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  openModal("modalMetas");
+}
+
+function saveMetas() {
+  state.indicators.forEach((ind, idx) => {
+    const valStr = document.getElementById(`mval_${idx}`).value.trim();
+    const op = document.getElementById(`mop_${idx}`).value;
+    const lbl = document.getElementById(`mlbl_${idx}`).value.trim();
+    if (valStr === "") {
+      ind.metaVal = null;
+      ind.metaLabel = lbl || "-";
+    } else {
+      const parsed = parseFloat(valStr.replace(",", "."));
+      ind.metaVal = isNaN(parsed) ? null : parsed;
+      ind.metaOp = op;
+      ind.metaLabel = lbl || valStr;
+    }
+  });
+  saveState();
+  closeModal("modalMetas");
+  renderAll();
+}
+
+function addPeriod() {
+  const lbl = document.getElementById("newPeriodLabel").value.trim();
+  if (!lbl) return alert("Informe o nome da nova data/mês.");
+  const mode = document.getElementById("newPeriodMode").value;
+  state.periods.push(lbl);
+  state.indicators.forEach(ind => {
+    if (mode === "copy" && ind.values.length > 0) {
+      ind.values.push(ind.values[ind.values.length - 1]);
+    } else {
+      ind.values.push(null);
+    }
+  });
+  document.getElementById("newPeriodLabel").value = "";
+  saveState();
+  closeModal("modalNewPeriod");
+  renderAll();
+}
+
+function addIndicator() {
+  const cat = document.getElementById("newIndCat").value.trim() || "INDICADORES TÉCNICOS DE QUALIDADE";
+  const name = document.getElementById("newIndName").value.trim();
+  if (!name) return alert("Informe o nome do indicador.");
+  const fmt = document.getElementById("newIndFmt").value;
+  const mValStr = document.getElementById("newIndMetaVal").value.trim();
+  const mOp = document.getElementById("newIndMetaOp").value;
+  const pinned = document.getElementById("newIndPinned").checked;
+
+  const mVal = mValStr === "" ? null : parseFloat(mValStr.replace(",", "."));
+  const mLabel = mVal === null ? "-" : (fmt === "pct" ? mValStr + "%" : mValStr);
+
+  state.indicators.push({
+    id: "ind_" + Date.now(),
+    category: cat,
+    name: name,
+    format: fmt,
+    metaVal: mVal,
+    metaOp: mOp,
+    metaLabel: mLabel,
+    pinned: pinned,
+    values: new Array(state.periods.length).fill(null)
+  });
+
+  document.getElementById("newIndName").value = "";
+  document.getElementById("newIndMetaVal").value = "";
+  saveState();
+  closeModal("modalNewInd");
+  renderAll();
+}
+
+function processPastedHTML() {
+  const raw = document.getElementById("htmlPasteArea").value.trim();
+  if (!raw) return alert("Cole o código HTML da tabela primeiro.");
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(raw, "text/html");
+  const rows = Array.from(doc.querySelectorAll("tr"));
+  if (rows.length === 0) return alert("Nenhuma linha <tr> encontrada no HTML colado.");
+
+  let updated = 0;
+  rows.forEach(tr => {
+    const cells = Array.from(tr.querySelectorAll("td, th")).map(c => c.textContent.trim());
+    if (cells.length < 2) return;
+    const rowName = cells[0].toLowerCase();
+    const ind = state.indicators.find(i => rowName.includes(i.name.toLowerCase()) || i.name.toLowerCase().includes(rowName));
+    if (ind) {
+      for (let i = 0; i < state.periods.length && (i + 1) < cells.length; i++) {
+        const cellTxt = cells[i + 1];
+        if (!cellTxt || cellTxt === "-") continue;
+        if (ind.format === "time" && cellTxt.includes(":")) {
+          ind.values[i] = cellTxt;
+        } else {
+          const num = parseFloat(cellTxt.replace("%", "").replace(",", "."));
+          if (!isNaN(num)) ind.values[i] = num;
+        }
+      }
+      updated++;
+    }
+  });
+
+  saveState();
+  closeModal("modalHtmlImport");
+  renderAll();
+  alert(`Importação concluída: ${updated} indicador(es) atualizado(s).`);
+}
+
+function exportCSV() {
+  const sep = ";";
+  let csv = ["INDICADOR", ...state.periods, "META"].join(sep) + "\n";
+  state.indicators.forEach(ind => {
+    const vals = state.periods.map((_, idx) => formatValue(ind.values[idx], ind.format));
+    csv += [ind.name, ...vals, ind.metaLabel || "-"].join(sep) + "\n";
+  });
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Indicadores_EPO_Aracatuba.csv";
+  a.click();
+}
+
+function exportStandaloneHTML() {
+  const currentDoc = document.documentElement.outerHTML;
+  const jsonStr = JSON.stringify(state);
+  const updatedDoc = currentDoc.replace(
+    /<script id="embeddedData" type="application\/json">[\s\S]*?<\/script>/,
+    `<script id="embeddedData" type="application/json">${jsonStr}<\/script>`
+  );
+  const blob = new Blob(["<!DOCTYPE html>\n" + updatedDoc], { type: "text/html;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  a.click();
+}
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function renderAll() {
+  renderKPIs();
+  renderTable();
+}
+
+renderAll();
+</script>
+</body>
+</html>
