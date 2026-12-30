@@ -301,7 +301,7 @@
   }
 </style>
 </head>
-<body class="edit-mode">
+<body>
 
 <div class="header">
   <div class="header-left">
@@ -313,14 +313,14 @@
   </div>
   <div style="text-align:right; font-size:13px;">
     <div>Período ativo: <strong id="periodRange">jun/25 até dez/2026</strong></div>
-    <div style="opacity:0.85; font-size:12px;" id="lastSavedInfo">Salvo localmente às 14:48:22</div>
+    <div style="opacity:0.85; font-size:12px;" id="lastSavedInfo">Dados prontos</div>
   </div>
 </div>
 
 <div class="toolbar">
   <div class="btn-group">
     <button class="primary" onclick="openModal('modalNewPeriod')">➕ Nova Data / Mês</button>
-    <button id="btnToggleEdit" onclick="toggleEditMode()" class="active-edit">✅ Concluir Edição</button>
+    <button id="btnToggleEdit" onclick="toggleEditMode()">✏️ Edição Manual</button>
     <button onclick="openMetaModal()">🎯 Editar Metas</button>
     <button onclick="openModal('modalNewInd')">📊 Novo Indicador</button>
     <button onclick="openCardsModal()">⭐ Cards do Topo</button>
@@ -332,7 +332,7 @@
   </div>
 </div>
 
-<div class="edit-banner show" id="editBanner">
+<div class="edit-banner" id="editBanner">
   <span><strong>Modo de Edição Manual Ativo:</strong> Clique em qualquer célula de valor ou na coluna <strong>META</strong> para alterar. Salvo automaticamente!</span>
   <button onclick="resetData()">Restaurar Dados Originais</button>
 </div>
@@ -456,7 +456,7 @@
   <div class="table-wrap">
     <table id="indTable"><thead><tr><th class="sticky-col">INDICADOR</th><th>jun/25</th><th>jul/25</th><th>ago/25</th><th>set/25</th><th>out/25</th><th>nov/25</th><th>dez/25</th><th>jan/26</th><th>fev/26</th><th>mar/26</th><th>abr/26</th><th>mai/26</th><th>jun/26</th><th>jul/26</th><th>ago/26</th><th>set/26</th><th>out/26</th><th>nov/26</th><th>dez/2026</th><th class="meta-col">META ✎</th></tr></thead><tbody><tr class="cat-row"><td colspan="21">% AVALIAÇÃO DE QUALIDADE</td></tr><tr><td class="sticky-col" title="TÉCNICO CERTIFICADO">
       <button class="star-btn " onclick="togglePin('ind_01')" title="Fixar/Desafixar nos cards">★</button>TÉCNICO CERTIFICADO
-    </td><td class="cell-ok editable" onclick="editCell(0, 0, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 1, this)">80,0%</td><td class="cell-ok editable" onclick="editCell(0, 2, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 3, this)">80,0%</td><td class="cell-ok editable" onclick="editCell(0, 4, this)">80,0%</td><td class="cell-ok editable" onclick="editCell(0, 5, this)">75,0%</td><td class="cell-ok editable" onclick="editCell(0, 6, this)">75,0%</td><td class="cell-bad editable" onclick="editCell(0, 7, this)">50,0%</td><td class="cell-bad editable" onclick="editCell(0, 8, this)">50,0%</td><td class="cell-ok editable" onclick="editCell(0, 9, this)">75,0%</td><td class="cell-ok editable" onclick="editCell(0, 10, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 11, this)">80,0%</td><td class="cell-ok editable" onclick="editCell(0, 12, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 13, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 14, this)">80,0%</td><td class="cell-bad editable" onclick="editCell(0, 15, this)">50,0%</td><td class="cell-ok editable" onclick="editCell(0, 16, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 17, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 18, this)">100,0%</td><td class="meta-col" onclick="openMetaModal('ind_01')">75%</td></tr><tr><td class="sticky-col" title="Ad. NR35">
+    </td><td class="cell-ok editable" onclick="editCell(0, 0, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 1, this)">80,0%</td><td class="cell-ok editable" onclick="editCell(0, 2, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 3, this)">80,0%</td><td class="cell-ok editable" onclick="editCell(0, 4, this)">80,0%</td><td class="cell-ok editable" onclick="editCell(0, 5, this)">75,0%</td><td class="cell-ok editable" onclick="editCell(0, 6, this)">75,0%</td><td class="cell-bad editable" onclick="editCell(0, 7, this)">50,0%</td><td class="cell-bad editable" onclick="editCell(0, 8, this)">50,0%</td><td class="cell-ok editable" onclick="editCell(0, 9, this)">75,0%</td><td class="cell-ok editable" onclick="editCell(0, 10, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 11, this)">80,0%</td><td class="cell-ok editable" onclick="editCell(0, 12, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 13, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 14, this)">80,0%</td><td class="cell-bad editable" onclick="editCell(0, 15, this)">50,0%</td><td class="cell-ok editable" onclick="editCell(0, 16, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 17, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(0, 18, this)">80,0%</td><td class="meta-col" onclick="openMetaModal('ind_01')">75%</td></tr><tr><td class="sticky-col" title="Ad. NR35">
       <button class="star-btn " onclick="togglePin('ind_02')" title="Fixar/Desafixar nos cards">★</button>Ad. NR35
     </td><td class="cell-ok editable" onclick="editCell(1, 0, this)">97,1%</td><td class="cell-ok editable" onclick="editCell(1, 1, this)">99,0%</td><td class="cell-ok editable" onclick="editCell(1, 2, this)">98,9%</td><td class="cell-ok editable" onclick="editCell(1, 3, this)">99,3%</td><td class="cell-ok editable" onclick="editCell(1, 4, this)">98,8%</td><td class="cell-ok editable" onclick="editCell(1, 5, this)">97,1%</td><td class="cell-ok editable" onclick="editCell(1, 6, this)">96,1%</td><td class="cell-ok editable" onclick="editCell(1, 7, this)">95,6%</td><td class="cell-bad editable" onclick="editCell(1, 8, this)">92,5%</td><td class="cell-ok editable" onclick="editCell(1, 9, this)">96,9%</td><td class="cell-ok editable" onclick="editCell(1, 10, this)">97,5%</td><td class="cell-bad editable" onclick="editCell(1, 11, this)">94,4%</td><td class="cell-ok editable" onclick="editCell(1, 12, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(1, 13, this)">100,0%</td><td class="cell-ok editable" onclick="editCell(1, 14, this)">95,3%</td><td class="cell-bad editable" onclick="editCell(1, 15, this)">93,3%</td><td class="cell-ok editable" onclick="editCell(1, 16, this)">100,0%</td><td class="cell-bad editable" onclick="editCell(1, 17, this)">91,8%</td><td class="cell-ok editable" onclick="editCell(1, 18, this)">97,4%</td><td class="meta-col" onclick="openMetaModal('ind_02')">95%</td></tr><tr class="cat-row"><td colspan="21">INDICADORES TÉCNICOS DE QUALIDADE</td></tr><tr><td class="sticky-col" title="TNPS (Jornada Claro)">
       <button class="star-btn " onclick="togglePin('ind_03')" title="Fixar/Desafixar nos cards">★</button>TNPS (Jornada Claro)
@@ -547,257 +547,7 @@
             <th style="width:120px;">Rótulo Exibido</th>
           </tr>
         </thead>
-        <tbody id="metaEditBody"><tr>
-      <td><strong>TÉCNICO CERTIFICADO</strong></td>
-      <td><input type="text" id="mval_0" value="75" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_0">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_0" value="75%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>Ad. NR35</strong></td>
-      <td><input type="text" id="mval_1" value="95" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_1">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_1" value="95%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>TNPS (Jornada Claro)</strong></td>
-      <td><input type="text" id="mval_2" value="45" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_2">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_2" value="45" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>TNPS VISITA NÃO REALIZADA</strong></td>
-      <td><input type="text" id="mval_3" value="0,7" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_3">
-          <option value="&gt;=">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=" selected="">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_3" value="&lt;0,7%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>TNPS VISITA NÃO RESOLVIDA</strong></td>
-      <td><input type="text" id="mval_4" value="4" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_4">
-          <option value="&gt;=">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=" selected="">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_4" value="&lt;4%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>% avaliação TNPS x VT</strong></td>
-      <td><input type="text" id="mval_5" value="15" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_5">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_5" value="15%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>LOG VT</strong></td>
-      <td><input type="text" id="mval_6" value="1,3" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_6">
-          <option value="&gt;=">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=" selected="">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_6" value="1,3%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>REVISITA U.N</strong></td>
-      <td><input type="text" id="mval_7" value="7" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_7">
-          <option value="&gt;=">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=" selected="">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_7" value="7%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>AT5 - Cidade</strong></td>
-      <td><input type="text" id="mval_8" value="80" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_8">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_8" value="80%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>CONSULTIVO</strong></td>
-      <td><input type="text" id="mval_9" value="24" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_9">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_9" value="24" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>CHECKLIST CONSULTIVO</strong></td>
-      <td><input type="text" id="mval_10" value="90" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_10">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_10" value="90%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>RECOMENDAÇÕES MESH</strong></td>
-      <td><input type="text" id="mval_11" value="90" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_11">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_11" value="90%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>FLAG 24 HRS</strong></td>
-      <td><input type="text" id="mval_12" value="88" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_12">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_12" value="88 / 92%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>C. A. FALHA (VAL. E Ñ VAL.)</strong></td>
-      <td><input type="text" id="mval_13" value="10" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_13">
-          <option value="&gt;=">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=" selected="">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_13" value="20" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>C. A. SEM FALHA (VAL. E Ñ VAL.)</strong></td>
-      <td><input type="text" id="mval_14" value="80" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_14">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_14" value="80%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>CERTIDÃO DE ATENDIMENTO</strong></td>
-      <td><input type="text" id="mval_15" value="90" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_15">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_15" value="90%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>BAIXA TOA</strong></td>
-      <td><input type="text" id="mval_16" value="95" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_16">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_16" value="95%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>HORAS DE MONITORIA</strong></td>
-      <td><input type="text" id="mval_17" value="60" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_17">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_17" value="60:00Hrs" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>MANIFESTOS</strong></td>
-      <td><input type="text" id="mval_18" value="0" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_18">
-          <option value="&gt;=">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=" selected="">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_18" value="-" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>QUEBRA QUALIFICADA</strong></td>
-      <td><input type="text" id="mval_19" value="5" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_19">
-          <option value="&gt;=">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=" selected="">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_19" value="6" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>NÃO COMPARECIMENTO</strong></td>
-      <td><input type="text" id="mval_20" value="0,7" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_20">
-          <option value="&gt;=">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=" selected="">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_20" value="0,70%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>REVISITA 30 DIAS</strong></td>
-      <td><input type="text" id="mval_21" value="12" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_21">
-          <option value="&gt;=">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=" selected="">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_21" value="12%" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>VT PME - Inicio em 4h</strong></td>
-      <td><input type="text" id="mval_22" value="80" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_22">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_22" value="80%" placeholder="Ex: 90%"></td>
-    </tr><tr style="background: rgb(254, 249, 195);">
-      <td><strong>DIMENSIONAMENTO DE EQUIPES</strong></td>
-      <td><input type="text" id="mval_23" value="4" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_23">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_23" value="4" placeholder="Ex: 90%"></td>
-    </tr><tr>
-      <td><strong>TEC1 MANUTENÇÃO</strong></td>
-      <td><input type="text" id="mval_24" value="95" placeholder="Vazio = sem meta"></td>
-      <td>
-        <select id="mop_24">
-          <option value="&gt;=" selected="">Maior ou igual (&gt;=)</option>
-          <option value="&lt;=">Menor ou igual (&lt;=)</option>
-        </select>
-      </td>
-      <td><input type="text" id="mlbl_24" value="95%" placeholder="Ex: 90%"></td>
-    </tr></tbody>
+        <tbody id="metaEditBody"></tbody>
       </table>
       <p style="margin-top:8px; font-size:12px; color:var(--muted);">Dica: Deixe o "Valor Meta" vazio para indicadores sem meta (ex: "-").</p>
     </div>
@@ -900,7 +650,7 @@
   </div>
 </div>
 
-<script id="embeddedData" type="application/json">{"title":"EPO CERTIFICADA MANUTENÇÃO — ARAÇATUBA","periods":["jun/25","jul/25","ago/25","set/25","out/25","nov/25","dez/25","jan/26","fev/26","mar/26","abr/26","mai/26","jun/26","jul/26","ago/26","set/26","out/26","nov/26","dez/2026"],"indicators":[{"id":"ind_01","category":"% AVALIAÇÃO DE QUALIDADE","name":"TÉCNICO CERTIFICADO","format":"pct","metaVal":75,"metaOp":">=","metaLabel":"75%","pinned":false,"values":[100,80,100,80,80,75,75,50,50,75,100,80,100,100,80,50,100,100,100]},{"id":"ind_02","category":"% AVALIAÇÃO DE QUALIDADE","name":"Ad. NR35","format":"pct","metaVal":95,"metaOp":">=","metaLabel":"95%","pinned":false,"values":[97.1,99,98.9,99.3,98.8,97.1,96.1,95.6,92.5,96.9,97.5,94.4,100,100,95.3,93.3,100,91.8,97.4]},{"id":"ind_03","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"TNPS (Jornada Claro)","format":"dec","metaVal":45,"metaOp":">=","metaLabel":"45","pinned":false,"values":[85,75,83.6,75.7,85.4,75,75,60,51.7,55.8,68.6,70.8,67.3,64.2,37.5,58.7,70.3,60,74.2]},{"id":"ind_04","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"TNPS VISITA NÃO REALIZADA","format":"pct","metaVal":0.7,"metaOp":"<=","metaLabel":"<0,7%","pinned":true,"values":[0,0,0,0,0,0,0,3.4,7.4,2.5,2.9,0,0,0,0,0,2.9,3,3.4]},{"id":"ind_05","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"TNPS VISITA NÃO RESOLVIDA","format":"pct","metaVal":4,"metaOp":"<=","metaLabel":"<4%","pinned":true,"values":[10,12.5,6.5,5.6,4.9,0,11.1,11.5,14.8,12.8,9.1,9.5,6,18.8,14.7,14.6,3.1,15.6,8.3]},{"id":"ind_06","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"% avaliação TNPS x VT","format":"pct","metaVal":15,"metaOp":">=","metaLabel":"15%","pinned":true,"values":[3.7,2.3,7.6,5.51,5.1,2.3,4.41,3.71,4.45,5.56,3.1,6.6,7.1,6.7,5.7,6.8,5,5.3,null]},{"id":"ind_07","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"LOG VT","format":"pct","metaVal":1.3,"metaOp":"<=","metaLabel":"1,3%","pinned":true,"values":[1.9,2.16,1.42,0.99,1.79,1.03,1.7,1.68,1.12,1.13,1.48,0.63,0.32,0.77,1.72,0.58,0.88,0.69,1.78]},{"id":"ind_08","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"REVISITA U.N","format":"pct","metaVal":7,"metaOp":"<=","metaLabel":"7%","pinned":false,"values":[5.3,5.6,4.5,4.6,5,5.1,5.7,7.7,7.4,5.4,4.5,3.3,3.5,3.9,6.4,5.9,4.6,5.6,5.1]},{"id":"ind_09","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"AT5 - Cidade","format":"pct","metaVal":80,"metaOp":">=","metaLabel":"80%","pinned":true,"values":[80.59,81.35,84.37,82.91,79.91,81.49,83.66,80.37,82.5,83.61,82.02,85.46,86.19,83.35,81.3,82.35,82.05,85.3,79.42]},{"id":"ind_10","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"CONSULTIVO","format":"int","metaVal":24,"metaOp":">=","metaLabel":"24","pinned":true,"values":[17,7,13,7,9,12,10,20,24,21,17,11,9,13,14,9,16,8,15]},{"id":"ind_11","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"CHECKLIST CONSULTIVO","format":"pct","metaVal":90,"metaOp":">=","metaLabel":"90%","pinned":true,"values":[93.04,72.37,87.5,94.41,93.6,93.69,91.63,93.16,35.9,60.42,93.64,91.89,92.64,73.54,91.33,70.39,66.24,75.66,83.96]},{"id":"ind_12","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"RECOMENDAÇÕES MESH","format":"pct","metaVal":90,"metaOp":">=","metaLabel":"90%","pinned":true,"values":[96.83,85.37,1.5,90.36,81.82,96.15,80.77,58.14,46.48,48.98,83.13,90.54,78.5,71.43,75.27,66.67,59.14,72.41,61.97]},{"id":"ind_13","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"FLAG 24 HRS","format":"pct","metaVal":88,"metaOp":">=","metaLabel":"88 / 92%","pinned":true,"values":[84.92,84.53,83.81,77.86,82.31,85.41,67.85,63.41,66.56,73.22,82.61,86.61,77.4,83.87,80.71,78.84,85.95,81.54,57.51]},{"id":"ind_14","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"C. A. FALHA (VAL. E Ñ VAL.)","format":"pct","metaVal":10,"metaOp":"<=","metaLabel":"20","pinned":true,"values":[27.4,22.14,22.11,11,11.42,22.27,30.06,30.8,29.35,23.62,16.31,21.05,16.66,19.68,28.59,24.18,23.79,26.61,29]},{"id":"ind_15","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"C. A. SEM FALHA (VAL. E Ñ VAL.)","format":"pct","metaVal":80,"metaOp":">=","metaLabel":"80%","pinned":true,"values":[null,null,null,null,null,null,null,null,null,null,82.28,78.94,81.18,80.32,71.4,75.82,76.21,73.23,70.99]},{"id":"ind_16","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"CERTIDÃO DE ATENDIMENTO","format":"pct","metaVal":90,"metaOp":">=","metaLabel":"90%","pinned":false,"values":[87.2,94.9,93.4,92.7,93.2,92.5,81.4,82.5,81.8,91.8,94.7,93.2,96.4,93.6,94,91.8,93.7,91.5,94.2]},{"id":"ind_17","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"BAIXA TOA","format":"pct","metaVal":95,"metaOp":">=","metaLabel":"95%","pinned":false,"values":[98.3,96.7,96.9,98.2,95.7,96,98.9,97.4,97.9,98.8,98.8,98.9,99.4,99.1,95.5,98.6,97.5,97.9,98.6]},{"id":"ind_18","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"HORAS DE MONITORIA","format":"time","metaVal":60,"metaOp":">=","metaLabel":"60:00Hrs","pinned":true,"values":["8:04:00","1:18:00","33:56:00","13:51:00","7:05:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","8:36:00","8:53:00","0:00:00","1:55:00"]},{"id":"ind_19","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"MANIFESTOS","format":"int","metaVal":0,"metaOp":"<=","metaLabel":"-","pinned":false,"values":[4,8,5,10,7,6,10,12,12,5,7,6,7,9,5,8,6,5,null]},{"id":"ind_20","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"QUEBRA QUALIFICADA","format":"pct","metaVal":5,"metaOp":"<=","metaLabel":"6","pinned":false,"values":[3,3.1,2.7,4.4,2.2,3.1,1.8,2.9,0.3,3.4,2.9,4.1,2.5,2.2,1.5,2.1,0.9,2.2,3.1]},{"id":"ind_21","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"NÃO COMPARECIMENTO","format":"pct","metaVal":0.7,"metaOp":"<=","metaLabel":"0,70%","pinned":false,"values":[null,null,null,null,null,null,null,null,null,null,null,null,0.09,0.26,0.38,0.11,0.09,0.31,0.38]},{"id":"ind_22","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"REVISITA 30 DIAS","format":"pct","metaVal":12,"metaOp":"<=","metaLabel":"12%","pinned":false,"values":[null,null,null,null,null,null,null,null,null,null,null,null,7.42,5.26,12.32,7.83,8.72,6.06,4.65]},{"id":"ind_23","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"VT PME - Inicio em 4h","format":"pct","metaVal":80,"metaOp":">=","metaLabel":"80%","pinned":false,"values":[null,null,null,null,null,null,null,null,null,null,null,null,76.58,74.04,64.15,73.87,81.72,68.75,82.26]},{"id":"ind_24","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"DIMENSIONAMENTO DE EQUIPES","format":"int","metaVal":4,"metaOp":">=","metaLabel":"5","pinned":false,"values":[4,4,4,4,5,5,5,5,4,5,5,5,5,5,5,5,5,5,5]},{"id":"ind_25","category":"% AVALIAÇÃO COP","name":"TEC1 MANUTENÇÃO","format":"pct","metaVal":95,"metaOp":">=","metaLabel":"95%","pinned":false,"values":[98.8,98.5,98.5,97.6,98.6,99,99.3,99.5,98.2,99.6,99.7,99.4,99.6,99.8,99.3,98.4,99.1,99.1,98.5]}]}</script>
+<script id="embeddedData" type="application/json">{"title":"EPO CERTIFICADA MANUTENÇÃO — ARAÇATUBA","periods":["jun/25","jul/25","ago/25","set/25","out/25","nov/25","dez/25","jan/26","fev/26","mar/26","abr/26","mai/26","jun/26","jul/26","ago/26","set/26","out/26","nov/26","dez/2026"],"indicators":[{"id":"ind_01","category":"% AVALIAÇÃO DE QUALIDADE","name":"TÉCNICO CERTIFICADO","format":"pct","metaVal":75,"metaOp":">=","metaLabel":"75%","pinned":false,"values":[100,80,100,80,80,75,75,50,50,75,100,80,100,100,80,50,100,100,80]},{"id":"ind_02","category":"% AVALIAÇÃO DE QUALIDADE","name":"Ad. NR35","format":"pct","metaVal":95,"metaOp":">=","metaLabel":"95%","pinned":false,"values":[97.1,99,98.9,99.3,98.8,97.1,96.1,95.6,92.5,96.9,97.5,94.4,100,100,95.3,93.3,100,91.8,97.4]},{"id":"ind_03","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"TNPS (Jornada Claro)","format":"dec","metaVal":45,"metaOp":">=","metaLabel":"45","pinned":false,"values":[85,75,83.6,75.7,85.4,75,75,60,51.7,55.8,68.6,70.8,67.3,64.2,37.5,58.7,70.3,60,74.2]},{"id":"ind_04","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"TNPS VISITA NÃO REALIZADA","format":"pct","metaVal":0.7,"metaOp":"<=","metaLabel":"<0,7%","pinned":true,"values":[0,0,0,0,0,0,0,3.4,7.4,2.5,2.9,0,0,0,0,0,2.9,3,3.4]},{"id":"ind_05","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"TNPS VISITA NÃO RESOLVIDA","format":"pct","metaVal":4,"metaOp":"<=","metaLabel":"<4%","pinned":true,"values":[10,12.5,6.5,5.6,4.9,0,11.1,11.5,14.8,12.8,9.1,9.5,6,18.8,14.7,14.6,3.1,15.6,8.3]},{"id":"ind_06","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"% avaliação TNPS x VT","format":"pct","metaVal":15,"metaOp":">=","metaLabel":"15%","pinned":true,"values":[3.7,2.3,7.6,5.51,5.1,2.3,4.41,3.71,4.45,5.56,3.1,6.6,7.1,6.7,5.7,6.8,5,5.3,null]},{"id":"ind_07","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"LOG VT","format":"pct","metaVal":1.3,"metaOp":"<=","metaLabel":"1,3%","pinned":true,"values":[1.9,2.16,1.42,0.99,1.79,1.03,1.7,1.68,1.12,1.13,1.48,0.63,0.32,0.77,1.72,0.58,0.88,0.69,1.78]},{"id":"ind_08","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"REVISITA U.N","format":"pct","metaVal":7,"metaOp":"<=","metaLabel":"7%","pinned":false,"values":[5.3,5.6,4.5,4.6,5,5.1,5.7,7.7,7.4,5.4,4.5,3.3,3.5,3.9,6.4,5.9,4.6,5.6,5.1]},{"id":"ind_09","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"AT5 - Cidade","format":"pct","metaVal":80,"metaOp":">=","metaLabel":"80%","pinned":true,"values":[80.59,81.35,84.37,82.91,79.91,81.49,83.66,80.37,82.5,83.61,82.02,85.46,86.19,83.35,81.3,82.35,82.05,85.3,79.42]},{"id":"ind_10","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"CONSULTIVO","format":"int","metaVal":24,"metaOp":">=","metaLabel":"24","pinned":true,"values":[17,7,13,7,9,12,10,20,24,21,17,11,9,13,14,9,16,8,15]},{"id":"ind_11","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"CHECKLIST CONSULTIVO","format":"pct","metaVal":90,"metaOp":">=","metaLabel":"90%","pinned":true,"values":[93.04,72.37,87.5,94.41,93.6,93.69,91.63,93.16,35.9,60.42,93.64,91.89,92.64,73.54,91.33,70.39,66.24,75.66,83.96]},{"id":"ind_12","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"RECOMENDAÇÕES MESH","format":"pct","metaVal":90,"metaOp":">=","metaLabel":"90%","pinned":true,"values":[96.83,85.37,1.5,90.36,81.82,96.15,80.77,58.14,46.48,48.98,83.13,90.54,78.5,71.43,75.27,66.67,59.14,72.41,61.97]},{"id":"ind_13","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"FLAG 24 HRS","format":"pct","metaVal":88,"metaOp":">=","metaLabel":"88 / 92%","pinned":true,"values":[84.92,84.53,83.81,77.86,82.31,85.41,67.85,63.41,66.56,73.22,82.61,86.61,77.4,83.87,80.71,78.84,85.95,81.54,57.51]},{"id":"ind_14","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"C. A. FALHA (VAL. E Ñ VAL.)","format":"pct","metaVal":10,"metaOp":"<=","metaLabel":"20","pinned":true,"values":[27.4,22.14,22.11,11,11.42,22.27,30.06,30.8,29.35,23.62,16.31,21.05,16.66,19.68,28.59,24.18,23.79,26.61,29]},{"id":"ind_15","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"C. A. SEM FALHA (VAL. E Ñ VAL.)","format":"pct","metaVal":80,"metaOp":">=","metaLabel":"80%","pinned":true,"values":[null,null,null,null,null,null,null,null,null,null,82.28,78.94,81.18,80.32,71.4,75.82,76.21,73.23,70.99]},{"id":"ind_16","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"CERTIDÃO DE ATENDIMENTO","format":"pct","metaVal":90,"metaOp":">=","metaLabel":"90%","pinned":false,"values":[87.2,94.9,93.4,92.7,93.2,92.5,81.4,82.5,81.8,91.8,94.7,93.2,96.4,93.6,94,91.8,93.7,91.5,94.2]},{"id":"ind_17","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"BAIXA TOA","format":"pct","metaVal":95,"metaOp":">=","metaLabel":"95%","pinned":false,"values":[98.3,96.7,96.9,98.2,95.7,96,98.9,97.4,97.9,98.8,98.8,98.9,99.4,99.1,95.5,98.6,97.5,97.9,98.6]},{"id":"ind_18","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"HORAS DE MONITORIA","format":"time","metaVal":60,"metaOp":">=","metaLabel":"60:00Hrs","pinned":true,"values":["8:04:00","1:18:00","33:56:00","13:51:00","7:05:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","0:00:00","8:36:00","8:53:00","0:00:00","1:55:00"]},{"id":"ind_19","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"MANIFESTOS","format":"int","metaVal":0,"metaOp":"<=","metaLabel":"-","pinned":false,"values":[4,8,5,10,7,6,10,12,12,5,7,6,7,9,5,8,6,5,null]},{"id":"ind_20","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"QUEBRA QUALIFICADA","format":"pct","metaVal":5,"metaOp":"<=","metaLabel":"6","pinned":false,"values":[3,3.1,2.7,4.4,2.2,3.1,1.8,2.9,0.3,3.4,2.9,4.1,2.5,2.2,1.5,2.1,0.9,2.2,3.1]},{"id":"ind_21","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"NÃO COMPARECIMENTO","format":"pct","metaVal":0.7,"metaOp":"<=","metaLabel":"0,70%","pinned":false,"values":[null,null,null,null,null,null,null,null,null,null,null,null,0.09,0.26,0.38,0.11,0.09,0.31,0.38]},{"id":"ind_22","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"REVISITA 30 DIAS","format":"pct","metaVal":12,"metaOp":"<=","metaLabel":"12%","pinned":false,"values":[null,null,null,null,null,null,null,null,null,null,null,null,7.42,5.26,12.32,7.83,8.72,6.06,4.65]},{"id":"ind_23","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"VT PME - Inicio em 4h","format":"pct","metaVal":80,"metaOp":">=","metaLabel":"80%","pinned":false,"values":[null,null,null,null,null,null,null,null,null,null,null,null,76.58,74.04,64.15,73.87,81.72,68.75,82.26]},{"id":"ind_24","category":"INDICADORES TÉCNICOS DE QUALIDADE","name":"DIMENSIONAMENTO DE EQUIPES","format":"int","metaVal":4,"metaOp":">=","metaLabel":"5","pinned":false,"values":[4,4,4,4,5,5,5,5,4,5,5,5,5,5,5,5,5,5,5]},{"id":"ind_25","category":"% AVALIAÇÃO COP","name":"TEC1 MANUTENÇÃO","format":"pct","metaVal":95,"metaOp":">=","metaLabel":"95%","pinned":false,"values":[98.8,98.5,98.5,97.6,98.6,99,99.3,99.5,98.2,99.6,99.7,99.4,99.6,99.8,99.3,98.4,99.1,99.1,98.5]}]}</script>
 
 <script>
 const STORAGE_KEY = "epo_aracatuba_dashboard_v1";
